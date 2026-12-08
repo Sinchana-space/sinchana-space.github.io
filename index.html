@@ -147,7 +147,7 @@ html{scroll-padding-top:96px}
 
 <div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Resume" hidden>
   <div class="rvbar"><span class="script rvl">Resume</span><div class="rvact"><a class="rvdl mono" href="resume/Sinchana_S_Naik_Resume.pdf" download="Sinchana S Naik Resume.pdf" target="_blank" rel="noopener">download</a><button class="mono" id="rvx" type="button">close &#10005;</button></div></div>
-  <div class="rvpage"><object data="resume/Sinchana_S_Naik_Resume.pdf#view=FitH&toolbar=0&navpanes=0" type="application/pdf" aria-label="Resume PDF"><img src="img/resume-preview.jpg" alt="Resume preview"></object></div>
+  <div class="rvpage"><iframe id="rvf" src="resume/resume.html" title="Resume" loading="lazy"></iframe></div>
 </div>
 <style>
 .rv{position:fixed;inset:0;z-index:310;background:rgba(236,232,223,.42);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);opacity:0;transition:opacity .25s;display:flex;flex-direction:column;align-items:center;padding:0 16px 18px}
@@ -158,11 +158,11 @@ html{scroll-padding-top:96px}
 .rvdl{font-size:.74rem;text-decoration:none;color:#f6f3ec;background:#1c1b19;border:1px solid #1c1b19;padding:9px 20px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .rvdl:hover{transform:translateY(-2px)}
 #rvx{background:none;border:0;color:#1c1b19;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:8px 4px}
-.rvpage{flex:1;min-height:0;width:min(100%,calc((100vh - 96px) * .7071));background:#fff;box-shadow:0 30px 60px rgba(40,32,20,.3),0 4px 10px rgba(40,32,20,.2);border-radius:2px;overflow:hidden}
+.rvpage{flex:none;width:min(100%,calc((100vh - 96px) * .7071));background:#fff;box-shadow:0 30px 60px rgba(40,32,20,.3),0 4px 10px rgba(40,32,20,.2);border-radius:2px;overflow:hidden}
 .rv.show .rvpage{animation:ppop2 .6s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes ppop2{from{transform:translateY(40px) scale(.94);opacity:0}to{transform:none;opacity:1}}
-.rvpage object,.rvpage img{display:block;width:100%;height:100%;border:0}
-.rvpage img{object-fit:contain;object-position:top;overflow:auto}
+.rvpage{position:relative}.rvpage iframe{position:absolute;left:0;top:0;width:794px;height:1123px;border:0;background:#fff;transform-origin:0 0}
+
 </style>
 <style>
 #about{position:relative;padding:0 0 90px;margin-top:70px;isolation:isolate}
@@ -556,8 +556,11 @@ html{scroll-padding-top:96px}
     pp.scrollTop=0;
   }
   var rv=document.getElementById('rv');
-  function openRV(){lastFocus=document.activeElement;rv.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){rv.classList.add('show');document.getElementById('rvx').focus()})}
-  function closeRV(){rv.classList.remove('show');document.body.style.overflow='';setTimeout(function(){rv.hidden=true},250);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function fitRV(){var p=document.querySelector('.rvpage'),f=document.getElementById('rvf');if(!p||!f)return;var sc=p.clientWidth/794;f.style.transform='scale('+sc+')';p.style.height=(1123*sc)+'px'}
+  window.addEventListener('resize',fitRV);
+  (function(){var a=document.querySelector('.rvdl');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();var u=a.getAttribute('href'),n=a.getAttribute('download')||'Resume.pdf';fetch(u).then(function(r){return r.blob()}).then(function(b){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));l.download=n;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},1500)}).catch(function(){window.open(u,'_blank')})})})();
+  function openRV(){lastFocus=document.activeElement;rv.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(function(){rv.classList.add('show');fitRV();document.getElementById('rvx').focus()})}
+  window.openRV=openRV;function closeRV(){rv.classList.remove('show');document.body.style.overflow='';setTimeout(function(){rv.hidden=true},250);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
   document.getElementById('rvx').addEventListener('click',closeRV);
   document.addEventListener('keydown',function(e){if(!rv.hidden&&e.key==='Escape')closeRV()});
   function openPP(it){if(it.resume){openRV();return}
