@@ -462,8 +462,8 @@ html{scroll-padding-top:96px}
    {src:P+'pen.webp',x:84,y:95,w:3.4,r:30,bx:-10,by:6,mx:85,my:86,mw:6,t:'Card Studio',d:'A web app that turns a few details about someone into a personalized, shareable digital card for birthdays and festivals. Six steps, a live flipping preview, 12 occasions, 6 themes, songs from Spotify or YouTube, and AI-drafted messages. It exports as a gift page that opens as a sealed envelope with confetti, or as an image for WhatsApp.',m:['HTML','CSS','JavaScript','GitHub Pages'],u:'https://sinchana-space.github.io/birthday-card-generator/',g:'https://github.com/Sinchana-space/birthday-card-generator'},
    {src:P+'perfume.webp',x:34,y:107,w:15,r:-6,bx:8,by:12,mx:17,my:80,mw:18,t:'VisionForge',d:'Teach it objects by uploading photos, train an image classifier in the browser (a small custom CNN or ResNet-18), then drop in a new photo to see its prediction. The free server sleeps when idle, so the first visit can take about a minute to wake up.',m:['Python','CNN','ResNet-18','Render'],u:'https://visionforge-jiuq.onrender.com',g:'https://github.com/Sinchana-space/Visionforge'},
    {src:P+'resume.webp',resume:true,x:10,y:88,w:8.5,r:-7,bx:88,by:4,mx:16,my:49,mw:19,t:'Resume',d:'My resume in one place: experience, projects, education and skills. Open it to read it here, or download a PDF copy.',m:['PDF','Experience','Education','Skills'],u:'resume/Sinchana_S_Naik_Resume.pdf'},
-   {src:P+'phone.webp',x:20,y:67,w:9.5,r:12,bx:8,by:6,mx:89,my:70,mw:13,t:'Project Seven',d:'Your latest build. Say what it does and what you are proudest of.',m:['React Native','Supabase'],u:'#'},
-   {src:P+'airpods.webp',x:9,y:44,w:9,r:18,bx:12,by:10,mx:18,my:17,mw:24,t:'Project Eight',d:'What was the brief, what did you ship, and who uses it today?',m:['Vue','Firebase'],u:'#'}
+   {src:P+'phone.webp',x:20,y:67,w:9.5,r:12,bx:8,by:6,mx:89,my:70,mw:13,t:'Self-Hosted Media Server',d:'A containerized media streaming server on Linux using Docker Compose and Jellyfin, with Sonarr, Radarr, Prowlarr, Jellyseerr, Bazarr and qBittorrent wired together over persistent storage and inter-service APIs for automated requests, quality sync and library management.',m:['Jellyfin','Docker','Linux'],u:''},
+   {src:P+'airpods.webp',x:9,y:44,w:9,r:18,bx:12,by:10,mx:18,my:17,mw:24,t:'More on GitHub',d:'Everything else I have built and am still building lives on my GitHub profile.',m:['GitHub','Open source'],u:'https://github.com/Sinchana-space'}
   ];
   var sp=document.querySelector('.spread'),cv=document.getElementById('canvas'),cap=document.getElementById('cap');
   var star='<svg viewBox="-50 -50 100 100"><polygon fill="#111" points="'+(function(){var p=[],k=14;for(var i=0;i<k*2;i++){var a=Math.PI*i/k,r=i%2?32:50;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1))}return p.join(' ')})()+'"/></svg>';
@@ -520,7 +520,7 @@ html{scroll-padding-top:96px}
     document.getElementById('ct').textContent=it.t;
     document.getElementById('cd').textContent=it.d;
     document.getElementById('cg').innerHTML=it.m.map(function(m){return '<span>'+m+'</span>'}).join('');
-    document.getElementById('cl').href=it.u;document.querySelector('#cl span').textContent=it.resume?'VIEW RESUME':'VIEW PROJECT';
+    document.getElementById('cl').href=it.u||'#';document.getElementById('cl').style.display=it.u?'':'none';document.querySelector('#cl span').textContent=it.resume?'VIEW RESUME':'VIEW PROJECT';
     place(it);cap.classList.add('show');
   }
   function hide(){clearTimeout(tmr);tmr=setTimeout(function(){if(cur)cur.el.classList.remove('on');cur=null;cap.classList.remove('show')},260)}
@@ -536,7 +536,7 @@ html{scroll-padding-top:96px}
   cap.addEventListener('pointerenter',function(){clearTimeout(tmr)});
   cap.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')hide()});
   window.addEventListener('resize',function(){if(cur){cur.zs=zoomFor(cur);cur.el.style.setProperty('--zs',cur.zs);shift(cur);place(cur)}});
-  var meta=[['Patients who want a second medical opinion','2025','Healthcare · AI'],['Camp managers and housing teams','2026','Live app'],['Anyone digging through financial documents and SQL schemas','2026','AI · RAG'],['People sending birthday and festival wishes','2026','Web app · UI/UX'],['People who want to train an image classifier without code','2026','AI · Computer vision'],['Recruiters and hiring teams','2026','Document'],['Everyone with a phone and a free evening','2023','Mobile'],['Commuters and listeners','2022','Experiment']];
+  var meta=[['Patients who want a second medical opinion','2025','Healthcare · AI'],['Camp managers and housing teams','2026','Live app'],['Anyone digging through financial documents and SQL schemas','2026','AI · RAG'],['People sending birthday and festival wishes','2026','Web app · UI/UX'],['People who want to train an image classifier without code','2026','AI · Computer vision'],['Recruiters and hiring teams','2026','Document'],['Anyone who wants their own media library','2026','Self-hosted · DevOps'],['Recruiters and collaborators','2026','Profile']];
   var list=items.filter(function(x){return !x.deco});
   list.forEach(function(x,k){var m=meta[k]||meta[0];x.f=m[0];x.y=m[1];x.k=m[2]});
   var RES='resume/Sinchana_S_Naik_Resume.pdf';var pp=document.getElementById('pp'),ppCur=null,lastFocus=null;
@@ -552,7 +552,7 @@ html{scroll-padding-top:96px}
     g('ppq').textContent=(n<10?'0':'')+n+' / '+(t<10?'0':'')+t;
     var go=g('ppgo'),gh=g('ppgh');g('ppg').previousElementSibling.textContent=it.resume?'INCLUDES':'BUILT WITH';
     if(it.resume){go.textContent='DOWNLOAD RESUME';go.href=RES;go.setAttribute('download','Sinchana S Naik Resume.pdf');go.target='_blank';gh.textContent='SEE ON ID CARD \u2193';gh.href='#about';gh.removeAttribute('target')}
-    else{go.textContent='VIEW PROJECT';go.href=it.u;go.removeAttribute('download');go.target='_blank';gh.innerHTML='GITHUB &nearr;';gh.href=it.g||it.u;gh.target='_blank'}
+    else{go.style.display=it.u?'':'none';gh.style.display=it.u?'':'none';go.textContent='VIEW PROJECT';go.href=it.u;go.removeAttribute('download');go.target='_blank';gh.innerHTML='GITHUB &nearr;';gh.href=it.g||it.u;gh.target='_blank'}
     pp.scrollTop=0;
   }
   var rv=document.getElementById('rv');
